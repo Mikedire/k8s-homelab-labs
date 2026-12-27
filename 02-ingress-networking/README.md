@@ -3,13 +3,13 @@
 ## Architecture
 ~~~mermaid
 flowchart LR
-    Client["Host VM (:80)"] -->|extraPortMappings| ING["NGINX Ingress Controller"]
-    ING -->|Host: shop.localtest.me (/)| FESVC["frontend-svc (ClusterIP)"]
-    ING -->|Host: shop.localtest.me (/api)| APISVC["api-svc (ClusterIP)"]
-    ING -->|Host: api.localtest.me (/)| APISVC
+    Client["Host VM (:80)"] -->|"extraPortMappings"| ING["NGINX Ingress Controller"]
+    ING -->|"Host: shop.localtest.me (/)"| FESVC["frontend-svc (ClusterIP)"]
+    ING -->|"Host: shop.localtest.me (/api)"| APISVC["api-svc (ClusterIP)"]
+    ING -->|"Host: api.localtest.me (/)"| APISVC
     FESVC --> FEPOD["frontend-app Pod"]
     APISVC --> APIPOD["api-app Pod"]
-    FEPOD -.->|DNS Lookup| DNS["CoreDNS (*.svc.cluster.local)"]
+    FEPOD -.->|"DNS Lookup"| DNS["CoreDNS (*.svc.cluster.local)"]
 ~~~
 
 ## Quick Start
