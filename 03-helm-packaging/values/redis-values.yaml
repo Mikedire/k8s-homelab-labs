@@ -1,0 +1,14 @@
+architecture: standalone
+auth:
+  enabled: true
+  password: "LabRedisPassword123!"
+master:
+  persistence:
+    enabled: false
+  resources:
+    requests:
+      memory: "64Mi"
+      cpu: "50m"
+    limits:
+      memory: "192Mi"
+      cpu: "250m"
