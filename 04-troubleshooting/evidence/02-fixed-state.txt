@@ -1,0 +1,14 @@
+=== HEALTHY PODS & ACTIVE ENDPOINTS ===
+NAME                                  READY   STATUS    RESTARTS   AGE
+pod/auth-api-6b98cf47bd-4jfqk         1/1     Running   0          48s
+pod/web-frontend-85dc89c98-drtfd      1/1     Running   0          49s
+pod/worker-service-65d46bd9b5-rh626   1/1     Running   0          49s
+
+NAME                         ENDPOINTS         AGE
+endpoints/auth-api-svc       10.244.0.8:5678   47s
+endpoints/web-frontend-svc   10.244.0.7:80     49s
+
+=== IN-CLUSTER SERVICE CONNECTIVITY TEST ===
+auth-api-svc -> Auth OK
+<title>Welcome to nginx!</title>
+pod "verify-net" deleted from troubleshoot-lab namespace

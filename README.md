@@ -9,7 +9,7 @@ Hands-on, reproducible Kubernetes labs built on a resource-constrained Linux VM 
 | [01-multi-tier-app](./01-multi-tier-app) | Stateful Multi-Tier Architecture & Persistence | `Deployment`, `Service` (`ClusterIP` & `NodePort`), `Secret`, `PersistentVolumeClaim` |
 | [02-ingress-networking](./02-ingress-networking) | Edge Routing & Internal DNS | `Ingress` (NGINX Controller), `CoreDNS`, Host/Path Routing |
 | [03-helm-packaging](./03-helm-packaging) | Chart Templating & Releases | `Helm` v4, `values.yaml`, Upgrades & Rollbacks |
-| `04-troubleshooting` *(Planned)* | Incident Triage & Break-Fix Drills | `ReadinessProbe`, Endpoints, ConfigMaps, `CrashLoopBackOff` |
+| [04-troubleshooting](./04-troubleshooting) | Incident Triage & Break-Fix Drills | `ReadinessProbe`, Endpoints, ConfigMaps, `CrashLoopBackOff` |
 
 ---
 

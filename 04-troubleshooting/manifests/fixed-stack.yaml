@@ -1,0 +1,123 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: troubleshoot-lab
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: troubleshoot-lab
+data:
+  APP_MODE: "production"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-frontend
+  namespace: troubleshoot-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend-web
+  template:
+    metadata:
+      labels:
+        app: frontend-web
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.27-alpine
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            memory: "32Mi"
+          limits:
+            memory: "64Mi"
+        envFrom:
+        - configMapRef:
+            name: app-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-frontend-svc
+  namespace: troubleshoot-lab
+spec:
+  selector:
+    app: frontend-web
+  ports:
+  - port: 80
+    targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-service
+  namespace: troubleshoot-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      containers:
+      - name: processor
+        image: busybox:1.36
+        resources:
+          requests:
+            memory: "16Mi"
+          limits:
+            memory: "32Mi"
+        command: ["sh", "-c", "mkdir -p /data && touch /data/license.key && while true; do echo 'Worker healthy'; sleep 30; done"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-api
+  namespace: troubleshoot-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth-api
+  template:
+    metadata:
+      labels:
+        app: auth-api
+    spec:
+      containers:
+      - name: api
+        image: hashicorp/http-echo:1.0
+        args: ["-text=Auth OK"]
+        ports:
+        - containerPort: 5678
+        resources:
+          requests:
+            memory: "16Mi"
+          limits:
+            memory: "32Mi"
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 5678
+          initialDelaySeconds: 1
+          periodSeconds: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth-api-svc
+  namespace: troubleshoot-lab
+spec:
+  selector:
+    app: auth-api
+  ports:
+  - port: 80
+    targetPort: 5678
