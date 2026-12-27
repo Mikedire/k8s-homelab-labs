@@ -1,0 +1,23 @@
+=== INGRESS & SERVICES ===
+NAME                                READY   STATUS    RESTARTS   AGE
+pod/api-app-7b975d4585-9lhzm        1/1     Running   0          6m32s
+pod/frontend-app-65c6f57c5c-mmw24   1/1     Running   0          6m32s
+
+NAME                   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/api-svc        ClusterIP   10.96.99.14     <none>        80/TCP    6m35s
+service/frontend-svc   ClusterIP   10.96.202.152   <none>        80/TCP    6m35s
+service/kubernetes     ClusterIP   10.96.0.1       <none>        443/TCP   15m
+
+NAME                                     CLASS   HOSTS                                ADDRESS     PORTS   AGE
+ingress.networking.k8s.io/main-ingress   nginx   shop.localtest.me,api.localtest.me   localhost   80      6m35s
+
+=== INGRESS CONTROLLER POD ===
+NAME                                        READY   STATUS    RESTARTS   AGE
+ingress-nginx-controller-596f5b6bcf-c58qq   1/1     Running   0          10m
+
+=== HOST & PATH ROUTING TESTS ===
+GET shop.localtest.me/     -> Hello from the FRONTEND service!
+GET shop.localtest.me/api  -> Hello from the BACKEND API service!
+GET api.localtest.me/      -> Hello from the BACKEND API service!
+
+=== INTERNAL COREDNS RESOLUTION ===
