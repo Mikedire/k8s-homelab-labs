@@ -1,0 +1,56 @@
+=== CLUSTER NODES ===
+NAME                          STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION               CONTAINER-RUNTIME
+multitier-lab-control-plane   Ready    control-plane   19m   v1.37.0   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.12+kali-amd64 (amd64)   containerd://2.3.4
+
+=== ALL RESOURCES ===
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/mariadb-54c578f568-qs69x     1/1     Running   0          5m24s
+pod/wordpress-79c98d4599-bpjtz   1/1     Running   0          15m
+
+NAME                    TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/db-svc          ClusterIP   10.96.53.111    <none>        3306/TCP       15m
+service/kubernetes      ClusterIP   10.96.0.1       <none>        443/TCP        19m
+service/wordpress-svc   NodePort    10.96.113.156   <none>        80:30080/TCP   15m
+
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/mariadb     1/1     1            1           15m
+deployment.apps/wordpress   1/1     1            1           15m
+
+NAME                                   DESIRED   CURRENT   READY   AGE
+replicaset.apps/mariadb-54c578f568     1         1         1       15m
+replicaset.apps/wordpress-79c98d4599   1         1         1       15m
+
+NAME                           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/db-pvc   Bound    pvc-9b2dc6be-958e-46e1-ae5b-c916f6e40c55   1Gi        RWO            standard       <unset>                 15m
+persistentvolumeclaim/wp-pvc   Bound    pvc-7e32d6a4-ab58-4cf1-be52-10bcae4e1eda   1Gi        RWO            standard       <unset>                 15m
+
+NAME                                                        CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM            STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+persistentvolume/pvc-7e32d6a4-ab58-4cf1-be52-10bcae4e1eda   1Gi        RWO            Delete           Bound    default/wp-pvc   standard       <unset>                          14m
+persistentvolume/pvc-9b2dc6be-958e-46e1-ae5b-c916f6e40c55   1Gi        RWO            Delete           Bound    default/db-pvc   standard       <unset>                          14m
+
+NAME               TYPE     DATA   AGE
+secret/db-secret   Opaque   4      15m
+
+=== HTTP CHECK ===
+HTTP/1.1 302 Found
+Date: Sun, 27 Dec 2026 01:31:59 GMT
+Server: Apache/2.4.62 (Debian)
+X-Powered-By: PHP/8.2.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0
+X-Redirect-By: WordPress
+Location: http://localhost:8080/wp-admin/install.php
+Content-Type: text/html; charset=UTF-8
+
+
+=== MARIADB READY LOGS ===
+2026-12-27  1:26:48 0 [Note] InnoDB: log sequence number 45685; transaction id 14
+2026-12-27  1:26:48 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-12-27  1:26:48 0 [Note] InnoDB: Loading buffer pool(s) from /var/lib/mysql/ib_buffer_pool
+2026-12-27  1:26:48 0 [Note] Plugin 'wsrep-provider' is disabled.
+2026-12-27  1:26:48 0 [Note] InnoDB: Buffer pool(s) load completed at 261227  1:26:48
+2026-12-27  1:26:53 0 [Note] Server socket created on IP: '0.0.0.0', port: '3306'.
+2026-12-27  1:26:53 0 [Note] Server socket created on IP: '::', port: '3306'.
+2026-12-27  1:26:53 0 [Note] mariadbd: Event Scheduler: Loaded 0 events
+2026-12-27  1:26:53 0 [Note] mariadbd: ready for connections.
+Version: '11.4.14-MariaDB-ubu2404'  socket: '/run/mysqld/mysqld.sock'  port: 3306  mariadb.org binary distribution

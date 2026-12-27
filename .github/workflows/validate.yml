@@ -1,0 +1,11 @@
+name: Validate Kubernetes Manifests
+on: [push, pull_request]
+jobs:
+  kubeconform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate YAML with kubeconform
+        uses: docker://ghcr.io/yannh/kubeconform:latest
+        with:
+          args: -summary -ignore-missing-schemas -skip Secret 01-multi-tier-app/manifests/
