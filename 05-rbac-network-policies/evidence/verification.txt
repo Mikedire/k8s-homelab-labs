@@ -1,0 +1,5 @@
+list pods: yes
+delete pods: no
+get secrets: no
+frontend: DB_QUERY_SUCCESS
+intruder: BLOCKED

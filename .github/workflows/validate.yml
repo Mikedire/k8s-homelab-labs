@@ -8,4 +8,4 @@ jobs:
       - name: Validate YAML with kubeconform
         uses: docker://ghcr.io/yannh/kubeconform:latest
         with:
-          args: -summary -ignore-missing-schemas -skip Secret 01-multi-tier-app/manifests/ 02-ingress-networking/manifests/ 04-troubleshooting/manifests/
+          args: -summary -ignore-missing-schemas -skip Secret 01-multi-tier-app/manifests/ 02-ingress-networking/manifests/ 04-troubleshooting/manifests/ 05-rbac-network-policies/manifests/

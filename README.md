@@ -10,6 +10,7 @@ Hands-on, reproducible Kubernetes labs built on a resource-constrained Linux VM 
 | [02-ingress-networking](./02-ingress-networking) | Edge Routing & Internal DNS | `Ingress` (NGINX Controller), `CoreDNS`, Host/Path Routing |
 | [03-helm-packaging](./03-helm-packaging) | Chart Templating & Releases | `Helm` v4, `values.yaml`, Upgrades & Rollbacks |
 | [04-troubleshooting](./04-troubleshooting) | Incident Triage & Break-Fix Drills | `ReadinessProbe`, Endpoints, ConfigMaps, `CrashLoopBackOff` |
+| [05-rbac-network-policies](./05-rbac-network-policies) | Cluster Security | RBAC, NetworkPolicy, Calico |
 
 ---
 
